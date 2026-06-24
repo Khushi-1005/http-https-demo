@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopZone – HTTP (INSECURE)</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="http-mode">
+
+  <!-- Browser-like address bar -->
+  <div class="fake-browser-bar">
+    <div class="browser-dots"><span></span><span></span><span></span></div>
+    <div class="address-bar http">
+      <span class="lock-icon">⚠️</span>
+      <span class="url">http://localhost:3000</span>
+      <span class="badge danger">NOT SECURE</span>
+    </div>
+    <a class="switch-btn" href="https://localhost:3443">Switch to HTTPS 🔒</a>
+  </div>
+
+  <!-- Warning Banner -->
+  <div class="warning-banner">
+    ⚠️ <strong>INSECURE CONNECTION</strong> — This page is transmitted over HTTP. An attacker on the same network
+    can <strong>intercept, read, and modify</strong> everything you send. This is a live demonstration.
+  </div>
+
+  <div class="container">
+    <header class="site-header">
+      <div class="logo">🛒 ShopZone</div>
+      <nav>
+        <a href="#">Home</a>
+        <a href="#">Products</a>
+        <a href="#" class="cart-link">Cart (1)</a>
+      </nav>
+    </header>
+
+    <div class="main-grid">
+      <!-- Left: Shop + Payment -->
+      <div class="left-panel">
+
+        <h2 class="section-title">Products</h2>
+        <div class="product-grid">
+          <div class="product-card" onclick="selectProduct('Laptop Pro X', '$1,299.00')">
+            <div class="product-emoji">💻</div>
+            <div class="product-name">Laptop Pro X</div>
+            <div class="product-price">$1,299.00</div>
+            <button class="btn-secondary">Select</button>
+          </div>
+          <div class="product-card" onclick="selectProduct('Smartphone Z', '$799.00')">
+            <div class="product-emoji">📱</div>
+            <div class="product-name">Smartphone Z</div>
+            <div class="product-price">$799.00</div>
+            <button class="btn-secondary">Select</button>
+          </div>
+          <div class="product-card" onclick="selectProduct('SmartWatch S', '$349.00')">
+            <div class="product-emoji">⌚</div>
+            <div class="product-name">SmartWatch S</div>
+            <div class="product-price">$349.00</div>
+            <button class="btn-secondary">Select</button>
+          </div>
+        </div>
+
+        <h2 class="section-title">Payment — HTTP (Plaintext)</h2>
+        <form id="payment-form" class="payment-form insecure-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Cardholder Name</label>
+              <input type="text" id="cardHolder" name="cardHolder" value="John Smith" required>
+            </div>
+            <div class="form-group">
+              <label>Card Number</label>
+              <input type="text" id="cardNumber" name="cardNumber" value="4532 1234 5678 9012" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Expiry</label>
+              <input type="text" id="expiry" name="expiry" value="12/27">
+            </div>
+            <div class="form-group">
+              <label>CVV</label>
+              <input type="text" id="cvv" name="cvv" value="456">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="email" name="email" value="john@email.com">
+            </div>
+            <div class="form-group">
+              <label>Amount</label>
+              <input type="text" id="amount" name="amount" value="$1,299.00">
+            </div>
+          </div>
+          <button type="submit" class="btn-pay danger">💳 Pay Now (HTTP — Insecure)</button>
+        </form>
+
+        <div id="payment-result" class="result-box" style="display:none"></div>
+
+        <!-- Attack Simulators -->
+        <h2 class="section-title">Attack Simulator</h2>
+        <p class="hint">These simulate attacks possible over HTTP. Watch the log panel →</p>
+        <div class="attack-buttons">
+          <button onclick="runAttack('sniff')" class="btn-attack">🔍 Packet Sniffing</button>
+          <button onclick="runAttack('session')" class="btn-attack">🍪 Session Hijacking</button>
+          <button onclick="runAttack('dns')" class="btn-attack">🌐 DNS Spoofing</button>
+          <button onclick="runAttack('sslstrip')" class="btn-attack">✂️ SSL Stripping</button>
+        </div>
+      </div>
+
+      <!-- Right: Live Attack Log -->
+      <div class="right-panel">
+        <h2 class="section-title red">🕵️ MitM Attack Monitor</h2>
+        <p class="hint">Intercepted network packets appear here in <strong>real-time</strong></p>
+        <div id="attack-log" class="attack-log">
+          <div class="log-placeholder">Waiting for HTTP traffic... submit a payment to see interception.</div>
+        </div>
+        <button onclick="loadIntercepted()" class="btn-secondary" style="margin-top:8px">↻ Refresh Log</button>
+
+        <div class="info-box danger-box" style="margin-top:16px">
+          <h3>Why HTTP is dangerous</h3>
+          <ul>
+            <li>📦 Data sent as <strong>readable plaintext</strong></li>
+            <li>🕵️ Anyone on same Wi-Fi can intercept packets</li>
+            <li>✏️ Attacker can <strong>modify content</strong> in transit</li>
+            <li>🍪 Session cookies exposed — account takeover possible</li>
+            <li>💳 Card numbers, passwords travel unencrypted</li>
+            <li>🌐 DNS spoofing can redirect you to fake sites</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/http.js"></script>
+</body>
+</html>

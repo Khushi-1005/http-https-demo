@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopZone – HTTPS (SECURE)</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="https-mode">
+
+  <!-- Browser-like address bar -->
+  <div class="fake-browser-bar">
+    <div class="browser-dots"><span></span><span></span><span></span></div>
+    <div class="address-bar https">
+      <span class="lock-icon">🔒</span>
+      <span class="url">https://localhost:3443</span>
+      <span class="badge success">SECURE – TLS 1.3</span>
+    </div>
+    <a class="switch-btn insecure" href="http://localhost:3000">Switch to HTTP ⚠️</a>
+  </div>
+
+  <!-- Secure Banner -->
+  <div class="secure-banner">
+    🔒 <strong>SECURE CONNECTION</strong> — This page uses TLS 1.3 with AES-256-GCM encryption.
+    All data is encrypted end-to-end. Attackers cannot read or modify your data.
+  </div>
+
+  <div class="container">
+    <header class="site-header">
+      <div class="logo">🛒 ShopZone <span class="secure-badge">🔒 Verified</span></div>
+      <nav>
+        <a href="#">Home</a>
+        <a href="#">Products</a>
+        <a href="#" class="cart-link">Cart (1)</a>
+      </nav>
+    </header>
+
+    <div class="main-grid">
+      <!-- Left: Shop + Secure Payment -->
+      <div class="left-panel">
+
+        <!-- TLS Certificate Info -->
+        <div class="cert-card">
+          <div class="cert-header">
+            <span class="cert-icon">📜</span>
+            <div>
+              <div class="cert-title">SSL/TLS Certificate — shopzone.com</div>
+              <div class="cert-sub">Connection encrypted and verified</div>
+            </div>
+          </div>
+          <div class="cert-details">
+            <div class="cert-row"><span>Protocol</span><span class="val green">TLS 1.3</span></div>
+            <div class="cert-row"><span>Encryption</span><span class="val green">AES-256-GCM</span></div>
+            <div class="cert-row"><span>Key Exchange</span><span class="val green">ECDHE (Forward Secrecy)</span></div>
+            <div class="cert-row"><span>Integrity</span><span class="val green">HMAC-SHA384</span></div>
+            <div class="cert-row"><span>Issuer</span><span class="val">Demo CA (self-signed)</span></div>
+          </div>
+        </div>
+
+        <!-- TLS Handshake Visualizer -->
+        <h2 class="section-title">TLS Handshake — Live Simulation</h2>
+        <div class="handshake-container" id="handshake">
+          <div class="hs-step" id="hs-0">
+            <div class="hs-num">1</div>
+            <div class="hs-content">
+              <div class="hs-title">Client Hello</div>
+              <div class="hs-desc">Browser sends supported TLS versions, cipher suites & random nonce</div>
+            </div>
+            <div class="hs-status" id="hs-status-0">⏳</div>
+          </div>
+          <div class="hs-step" id="hs-1">
+            <div class="hs-num">2</div>
+            <div class="hs-content">
+              <div class="hs-title">Server Hello + Certificate</div>
+              <div class="hs-desc">Server responds with chosen cipher, SSL certificate & server nonce</div>
+            </div>
+            <div class="hs-status" id="hs-status-1">⏳</div>
+          </div>
+          <div class="hs-step" id="hs-2">
+            <div class="hs-num">3</div>
+            <div class="hs-content">
+              <div class="hs-title">Certificate Verification</div>
+              <div class="hs-desc">Browser checks cert signature against trusted Certificate Authority chain</div>
+            </div>
+            <div class="hs-status" id="hs-status-2">⏳</div>
+          </div>
+          <div class="hs-step" id="hs-3">
+            <div class="hs-num">4</div>
+            <div class="hs-content">
+              <div class="hs-title">ECDHE Key Exchange</div>
+              <div class="hs-desc">Ephemeral session keys generated — unique per connection, never reused</div>
+            </div>
+            <div class="hs-status" id="hs-status-3">⏳</div>
+          </div>
+          <div class="hs-step" id="hs-4">
+            <div class="hs-num">5</div>
+            <div class="hs-content">
+              <div class="hs-title">Encrypted Tunnel Established</div>
+              <div class="hs-desc">All subsequent data encrypted with AES-256-GCM + HMAC integrity tags</div>
+            </div>
+            <div class="hs-status" id="hs-status-4">⏳</div>
+          </div>
+        </div>
+        <button onclick="animateHandshake()" class="btn-primary" style="margin-bottom:16px">▶ Animate TLS Handshake</button>
+
+        <h2 class="section-title">Products</h2>
+        <div class="product-grid">
+          <div class="product-card" onclick="selectProduct('Laptop Pro X', '$1,299.00')">
+            <div class="product-emoji">💻</div>
+            <div class="product-name">Laptop Pro X</div>
+            <div class="product-price">$1,299.00</div>
+            <button class="btn-secondary">Select</button>
+          </div>
+          <div class="product-card" onclick="selectProduct('Smartphone Z', '$799.00')">
+            <div class="product-emoji">📱</div>
+            <div class="product-name">Smartphone Z</div>
+            <div class="product-price">$799.00</div>
+            <button class="btn-secondary">Select</button>
+          </div>
+          <div class="product-card" onclick="selectProduct('SmartWatch S', '$349.00')">
+            <div class="product-emoji">⌚</div>
+            <div class="product-name">SmartWatch S</div>
+            <div class="product-price">$349.00</div>
+            <button class="btn-secondary">Select</button>
+          </div>
+        </div>
+
+        <h2 class="section-title">Payment — HTTPS (Encrypted)</h2>
+        <form id="payment-form" class="payment-form secure-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Cardholder Name</label>
+              <input type="text" id="cardHolder" name="cardHolder" value="John Smith" required>
+            </div>
+            <div class="form-group">
+              <label>Card Number</label>
+              <input type="text" id="cardNumber" name="cardNumber" value="4532 1234 5678 9012" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Expiry</label>
+              <input type="text" id="expiry" name="expiry" value="12/27">
+            </div>
+            <div class="form-group">
+              <label>CVV</label>
+              <input type="text" id="cvv" name="cvv" value="456">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="email" name="email" value="john@email.com">
+            </div>
+            <div class="form-group">
+              <label>Amount</label>
+              <input type="text" id="amount" name="amount" value="$1,299.00">
+            </div>
+          </div>
+          <div id="pay-progress" class="progress-wrap" style="display:none">
+            <div class="progress-bar" id="progress-bar"></div>
+            <div class="progress-label" id="progress-label">Encrypting...</div>
+          </div>
+          <button type="submit" class="btn-pay success">🔒 Pay Securely (HTTPS)</button>
+        </form>
+
+        <div id="payment-result" class="result-box" style="display:none"></div>
+      </div>
+
+      <!-- Right: Encrypted transmission + attack blocks -->
+      <div class="right-panel">
+        <h2 class="section-title green">🔒 Encrypted Transmission Monitor</h2>
+        <p class="hint">What the attacker sees when they intercept HTTPS traffic</p>
+        <div id="enc-log" class="enc-log">
+          <div class="log-placeholder">Submit a payment to see the encrypted ciphertext an attacker would intercept.</div>
+        </div>
+
+        <!-- Try attacking HTTPS -->
+        <h2 class="section-title" style="margin-top:16px">Try Attacking HTTPS</h2>
+        <p class="hint">Every attack is blocked — see why</p>
+        <div class="attack-buttons">
+          <button onclick="tryAttack('sniff')" class="btn-attack-blocked">🔍 Try Sniffing</button>
+          <button onclick="tryAttack('session')" class="btn-attack-blocked">🍪 Try Session Hijack</button>
+          <button onclick="tryAttack('dns')" class="btn-attack-blocked">🌐 Try DNS Spoof</button>
+          <button onclick="tryAttack('sslstrip')" class="btn-attack-blocked">✂️ Try SSL Strip</button>
+        </div>
+        <div id="https-attack-log" class="attack-log secure" style="margin-top:8px">
+          <div class="log-placeholder">Attack results will appear here.</div>
+        </div>
+
+        <div class="info-box success-box" style="margin-top:16px">
+          <h3>Why HTTPS is safe</h3>
+          <ul>
+            <li>🔒 Data encrypted with <strong>AES-256-GCM</strong> — unreadable if intercepted</li>
+            <li>📜 SSL certificate proves server identity (no impersonation)</li>
+            <li>🛡️ HMAC-SHA384 detects any packet modification in transit</li>
+            <li>🍪 Cookies sent with <strong>Secure + HttpOnly</strong> flags</li>
+            <li>🔑 ECDHE key exchange — each session gets unique keys</li>
+            <li>🔗 HSTS prevents SSL stripping / downgrade attacks</li>
+          </ul>
+        </div>
+
+        <div class="info-box info-box-neutral" style="margin-top:12px">
+          <h3>Security Headers Active on this page</h3>
+          <div class="header-list" id="security-headers">
+            <div class="header-item"><code>Strict-Transport-Security</code> max-age=31536000</div>
+            <div class="header-item"><code>X-Content-Type-Options</code> nosniff</div>
+            <div class="header-item"><code>X-Frame-Options</code> DENY</div>
+            <div class="header-item"><code>Content-Security-Policy</code> default-src 'self'</div>
+            <div class="header-item"><code>X-XSS-Protection</code> 1; mode=block</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/https.js"></script>
+</body>
+</html>
